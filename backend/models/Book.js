@@ -1,45 +1,44 @@
 import mongoose from "mongoose";
 
 const BookSchema = new mongoose.Schema({
-    bookName:{
-        type:String,
-        require:true
+    itemType: {
+        type: String, // "Book" or "Movie"
+        require: true,
+        default: "Book"
     },
-    alternateTitle:{
-        type:String,
-        default:""
+    bookName: {
+        type: String,
+        require: true
     },
-    author:{
-        type:String,
-        require:true
+    serialNo: {
+        type: String,
+        require: true,
+        unique: true
     },
-    language:{
-        type:String,
-        default:""
+    author: {
+        type: String,
+        require: true
     },
-    publisher:{
-        type:String,
-        default:""
+    dateOfProcurement: {
+        type: Date,
+        default: Date.now
     },
-    bookCountAvailable:{
-        type:Number,
-        require:true
+    bookCountAvailable: {
+        type: Number,
+        require: true,
+        default: 1
     },
-    bookStatus:{
-        type:String,
-        default:"Available"
+    bookStatus: {
+        type: String,
+        default: "Available"
     },
-    categories:[{ 
-        type: mongoose.Types.ObjectId, 
-        ref: "BookCategory" 
-    }],
-    transactions:[{
-        type:mongoose.Types.ObjectId,
-        ref:"BookTransaction"
+    transactions: [{
+        type: mongoose.Types.ObjectId,
+        ref: "BookTransaction"
     }]
 },
 {
-    timestamps:true
+    timestamps: true
 })
 
-export default mongoose.model("Book",BookSchema)
+export default mongoose.model("Book", BookSchema)

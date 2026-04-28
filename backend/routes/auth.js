@@ -1,62 +1,65 @@
 import express from "express";
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 const router = express.Router();
 
 /* User Registration */
 router.post("/register", async (req, res) => {
   try {
-    /* Salting and Hashing the Password */
     const salt = await bcrypt.genSalt(10);
     const hashedPass = await bcrypt.hash(req.body.password, salt);
 
-    /* Create a new user */
     const newuser = await new User({
-      userType: req.body.userType,
+      userId: req.body.userId,
       userFullName: req.body.userFullName,
-      admissionId: req.body.admissionId,
-      employeeId: req.body.employeeId,
-      age: req.body.age,
-      dob: req.body.dob,
-      gender: req.body.gender,
-      address: req.body.address,
-      mobileNumber: req.body.mobileNumber,
-      email: req.body.email,
       password: hashedPass,
-      isAdmin: req.body.isAdmin,
+      isAdmin: req.body.isAdmin || false,
+      isActive: req.body.isActive !== false,
     });
 
-    /* Save User and Return */
     const user = await newuser.save();
     res.status(200).json(user);
   } catch (err) {
     console.log(err);
+    res.status(500).json(err);
   }
 });
 
 /* User Login */
 router.post("/signin", async (req, res) => {
   try {
-    console.log(req.body, "req");
-    const user = req.body.admissionId
-      ? await User.findOne({
-          admissionId: req.body.admissionId,
-        })
-      : await User.findOne({
-          employeeId: req.body.employeeId,
-        });
+    const user = await User.findOne({ userId: req.body.userId });
 
-    console.log(user, "user");
+    if (!user) {
+      return res.status(404).json("User not found");
+    }
 
-    !user && res.status(404).json("User not found");
+    if (!user.isActive) {
+      return res.status(403).json("User account is inactive");
+    }
 
     const validPass = await bcrypt.compare(req.body.password, user.password);
-    !validPass && res.status(400).json("Wrong Password");
+    if (!validPass) {
+      return res.status(400).json("Wrong Password");
+    }
 
-    res.status(200).json(user);
+    // Sign JWT token
+    const token = jwt.sign(
+        { userId: user.userId, isAdmin: user.isAdmin, _id: user._id }, 
+        process.env.JWT_SECRET || "default_secret",
+        { expiresIn: "5d" }
+    );
+
+    const userResponse = user.toObject();
+    delete userResponse.password;
+    userResponse.token = token;
+
+    res.status(200).json(userResponse);
   } catch (err) {
     console.log(err);
+    res.status(500).json(err);
   }
 });
 

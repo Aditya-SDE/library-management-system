@@ -2,11 +2,13 @@ import mongoose from "mongoose"
 
 const BookTransactionSchema = new mongoose.Schema({
     bookId: {
-        type: String,
+        type: mongoose.Types.ObjectId,
+        ref: "Book",
         require: true
     },
-    borrowerId: { //EmployeeId or AdmissionId
-        type: String,
+    borrowerId: {
+        type: mongoose.Types.ObjectId,
+        ref: "Membership",
         require: true
     },
     bookName: {
@@ -17,29 +19,40 @@ const BookTransactionSchema = new mongoose.Schema({
         type: String,
         require: true
     },
-    transactionType: { //Issue or Reservation
+    transactionType: { 
         type: String,
         require: true,
     },
     fromDate: {
-        type: String,
+        type: Date,
         require: true,
     },
     toDate: {
-        type: String,
+        type: Date,
         require: true,
     },
     returnDate: {
-        type: String
+        type: Date
     },
-    transactionStatus: {
+    actualReturnDate: {
+        type: Date
+    },
+    transactionStatus: { 
         type: String,
-        default: "Active"
+        enum: ['AVAILABLE', 'SELECTED', 'ISSUED', 'RETURN_INITIATED', 'FINE_PENDING', 'COMPLETED'],
+        default: "ISSUED"
+    },
+    fineCalculated: {
+        type: Number,
+        default: 0
+    },
+    finePaid: {
+        type: Boolean,
+        default: false
     }
 },
-    {
-        timestamps: true
-    }
-);
+{
+    timestamps: true
+});
 
 export default mongoose.model("BookTransaction", BookTransactionSchema)

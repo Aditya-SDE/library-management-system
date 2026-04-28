@@ -42,14 +42,17 @@ router.get("/", async (req, res) => {
 router.post("/addbook", async (req, res) => {
     if (req.body.isAdmin) {
         try {
+            const serialNo = req.body.serialNo || `LMS-${req.body.itemType === 'Movie' ? 'M' : 'B'}-${Date.now()}`;
             const newbook = await new Book({
+                itemType: req.body.itemType || "Book",
                 bookName: req.body.bookName,
                 alternateTitle: req.body.alternateTitle,
                 author: req.body.author,
+                serialNo: serialNo,
                 bookCountAvailable: req.body.bookCountAvailable,
                 language: req.body.language,
                 publisher: req.body.publisher,
-                bookStatus: req.body.bookSatus,
+                bookStatus: req.body.bookStatus,
                 categories: req.body.categories
             })
             const book = await newbook.save()

@@ -7,6 +7,8 @@ import userRoutes from "./routes/users.js";
 import bookRoutes from "./routes/books.js";
 import transactionRoutes from "./routes/transactions.js";
 import categoryRoutes from "./routes/categories.js";
+import maintenanceRoutes from "./routes/maintenance.js";
+import reportsRoutes from "./routes/reports.js";
 
 /* App Config */
 dotenv.config();
@@ -23,6 +25,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/books", bookRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/maintenance", maintenanceRoutes);
+app.use("/api/reports", reportsRoutes);
 
 /* MongoDB connection */
 mongoose.connect(

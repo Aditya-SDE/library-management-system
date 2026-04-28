@@ -1,143 +1,113 @@
-/*Desktop View*/
-.header{
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 40px;
-    height: 60px;
+    padding: 0 40px;
+    height: 70px;
     width: 100%;
     position: fixed;
     z-index: 100;
-    background-color: rgb(16,25,13);
-    box-shadow: 0 1px 4px rgba(146,161,176,.15);
-    top: 0%;
+    background: rgba(16, 25, 13, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    top: 0;
 }
 
-.logo-nav a{
-    font-size: 20px;
-    color: rgb(233,83,75);
+.logo-nav {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    font-size: 24px;
+    color: #ff4757;
     font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
 }
 
-.logo-nav a:hover{
-    color: wheat;
-    transition: all ease 0.5s;
+.logo-link:hover {
+    color: #ff6b81;
+    text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
 }
 
-.search-input{
-    width: 100%;
-    margin-left: 15px;
-    max-width: 1800px;
-    height: 40px;
-    outline: none;
-    padding: 10px 15px;
-    font-size: 18px;
-    border-radius: 10px;
-    border: 1px solid white;
-}
-
-.nav-options{
-    padding-left: 25px;
-    display: flex;
-    list-style-type: none;
-    margin-bottom: 15px!important;
-}
-
-.nav-right{
+.nav-right {
     display: flex;
     align-items: center;
-    justify-content: center;
 }
-  
-.option{
+
+.nav-options {
     display: flex;
-    justify-content: center;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
     align-items: center;
-    padding: 0px 40px;
-    margin-top: 15px;
-    color: rgb(243, 6, 6);
 }
 
-.option a{
-    color: rgb(233,83,75);
-    display: flex;
-    align-items: center;
-    font-weight: 800;
-    font-size: 18px;
+.option a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
-.option a:hover{
-    color: wheat;
-    transition: all ease 0.5s;
+.option a:hover {
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1);
 }
 
-a{
-    text-decoration: none!important;
-}
-  
-.option:hover{
-    color: rgb(6, 240, 170);
+.logout-btn {
+    background: linear-gradient(135deg, #ff4757, #ff6b81);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
 }
 
-.mobile-menu{
-    display: block;
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.5);
 }
 
-/* Nav Options are given in this to make the search input as big as possible */
+.mobile-menu {
+    display: none;
+}
 
-@media (min-width: 768px){
-    .mobile-menu{
-        display: none!important;
+@media (max-width: 768px) {
+    .header {
+        padding: 0 20px;
     }
-    .header{
-        display: grid;
-        grid-template-columns: 10% 60%;
-    }
-}
 
-@media (max-width: 768px){
-    /*Mobile View */
-    .header{
-        padding: 0px 10px;
-    }
-    .nav-options{
-        display: flex;
-        width: 100%;
-        height: 280px;
-        position: absolute;
-        top: 60px;
-        left: -100%;
-        opacity: 0;
-        transition: all 0.5s ease;
-        flex-direction: column;
-        list-style-type: none;
-        grid-gap: 0px;
-    }
-    .nav-options.active{
-        background: black;
-        left: 0;
-        opacity: 1;
-        transition: all 0.5s ease;
-        z-index: 100;
-        align-content: center;
-        padding-left: 0px;
-    }
-  
-    .menu-icon{
-        width: 45px;
-        height: 45px;
-        color: rgb(233,83,75);
-        padding: 2px;
-        background-color: rgb(246, 233, 202);
-        border-radius: 5px;
+    .mobile-menu {
+        display: block;
         cursor: pointer;
-        margin:0px 5px 0px 10px;
+        color: white;
     }
-    .option{
+
+    .nav-options {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(16, 25, 13, 0.98);
+        padding: 20px 0;
+        gap: 15px;
+    }
+
+    .nav-options.active {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 10vw;
-        padding: 30px 0px;
     }
-}  
+}
